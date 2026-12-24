@@ -1,0 +1,9 @@
+.eroare {
+  margin: 12px 0;
+  color: var(--eroare);
+  font-weight: 600;
+}
+
+.eroare p {
+  margin: 0 0 10px;
+}
