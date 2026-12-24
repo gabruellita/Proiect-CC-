@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ApiError } from './client'
 import { api } from './endpoints'
+import type { NewMatch } from './types'
 
 export const keys = {
   players: ['players'] as const,
@@ -33,4 +34,23 @@ export function useAddPlayers() {
     },
     onSettled: () => client.invalidateQueries({ queryKey: keys.players }),
   })
+}
+
+export function useMatches() {
+  return useQuery({ queryKey: keys.matches, queryFn: api.listMatches })
+}
+
+export function useCreateMatch() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (input: NewMatch) => api.createMatch(input),
+    onSuccess: (match) => {
+      client.setQueryData(keys.match(match.id), match)
+      return client.invalidateQueries({ queryKey: keys.matches })
+    },
+  })
+}
+
+export function useMatch(id: number) {
+  return useQuery({ queryKey: keys.match(id), queryFn: () => api.getMatch(id) })
 }
