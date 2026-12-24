@@ -1,0 +1,9 @@
+node_modules
+dist
+.env*
+public/mockServiceWorker.js
+Dockerfile
+.dockerignore
+.gitignore
+README.md
+*.log
