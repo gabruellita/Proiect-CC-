@@ -1,0 +1,5 @@
+Proiectul nostru este o aplicatie web pentru meciurile de fotbal sintetic pe care le jucam intre prieteni. Cu ea putem crea un meci, adauga jucatorii in cele doua echipe si tine scorul, trecand fiecare gol cu marcatorul lui. Dupa meci, fiecare jucator poate da note colegilor, iar aplicatia calculeaza media notelor si arata cine a fost Man of the Match.
+
+Aplicatia are un frontend facut in React, un backend in Spring Boot care expune un API REST si o baza de date PostgreSQL pentru meciuri, jucatori, goluri si note. Frontendul trimite cererile catre backend prin HTTP, iar backendul salveaza datele in baza de date. Backendul va expune si metrici proprii, de exemplu numarul de cereri, numarul de goluri inregistrate si durata cererilor.
+
+Fiecare componenta va avea imaginea ei Docker, iar aplicatia va fi instalata in Kubernetes printr-un chart Helm. Vom folosi Prometheus si Grafana pentru monitorizare, cu un dashboard, un SLI/SLO si o alerta, si un HPA pentru scalarea backendului. Vom pregati si un scenariu controlat de defect pentru a arata cum isi revine aplicatia, plus upgrade si rollback cu Helm intre doua versiuni.
