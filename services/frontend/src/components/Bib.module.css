@@ -1,0 +1,66 @@
+.maieu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 92px;
+  height: 84px;
+  padding: 30px 13px 8px;
+  color: var(--cerneala);
+  font-size: var(--text);
+  font-stretch: 70%;
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.forma {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--linie);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.A .forma {
+  fill: var(--echipa-a);
+}
+
+.B .forma {
+  fill: var(--echipa-b);
+}
+
+.nume {
+  position: relative;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.goluri {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 9px;
+  font-size: var(--text-secundar);
+}
+
+.goluri i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cerneala);
+}
+
+.mare {
+  flex: none;
+  width: 148px;
+  height: 136px;
+  padding: 46px 20px 12px;
+  font-size: 24px;
+}

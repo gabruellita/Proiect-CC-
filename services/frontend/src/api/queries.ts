@@ -1,7 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ApiError } from './client'
 import { api } from './endpoints'
-import type { NewMatch } from './types'
+import type { Lineups, Match, NewMatch } from './types'
+
+export const MATCH_POLL_MS = 5000
 
 export const keys = {
   players: ['players'] as const,
@@ -52,5 +54,34 @@ export function useCreateMatch() {
 }
 
 export function useMatch(id: number) {
-  return useQuery({ queryKey: keys.match(id), queryFn: () => api.getMatch(id) })
+  return useQuery({
+    queryKey: keys.match(id),
+    queryFn: () => api.getMatch(id),
+    refetchInterval: (query) => (query.state.data?.status === 'OPEN' ? MATCH_POLL_MS : false),
+  })
+}
+
+/** O modificare a meciului: răspunsul serverului devine imediat starea afișată. */
+function useMatchMutation<Input>(id: number, send: (input: Input) => Promise<Match>) {
+  const client = useQueryClient()
+  const queryKey = keys.match(id)
+  return useMutation({
+    mutationFn: send,
+    onSuccess: async (match) => {
+      // O reîncărcare începută înainte de modificare ar pune la loc scorul vechi.
+      await client.cancelQueries({ queryKey })
+      client.setQueryData(queryKey, match)
+      void client.invalidateQueries({ queryKey: keys.matches })
+    },
+    onError: (error) => {
+      // 409: meciul s-a schimbat de pe alt telefon.
+      if (error instanceof ApiError && error.status === 409) {
+        void client.invalidateQueries({ queryKey })
+      }
+    },
+  })
+}
+
+export function useSaveLineups(id: number) {
+  return useMatchMutation(id, (lineups: Lineups) => api.saveLineups(id, lineups))
 }

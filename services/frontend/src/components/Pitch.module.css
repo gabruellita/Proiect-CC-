@@ -1,0 +1,185 @@
+.teren {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  margin: 0 -8px;
+  padding: 10px;
+  background: var(--gazon);
+  color: var(--linie);
+}
+
+.jumatate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--linie);
+}
+
+.A {
+  padding-bottom: 88px;
+  border-bottom-width: 1px;
+}
+
+.B {
+  flex-direction: column-reverse;
+  padding-top: 88px;
+  border-top-width: 1px;
+}
+
+/* Semicercul din fața porții */
+.jumatate::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 210px;
+  height: 140px;
+  border: 2px solid var(--linie);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.A::before {
+  top: -84px;
+}
+
+.B::before {
+  bottom: -84px;
+}
+
+.echipa {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 54px;
+  margin: 0 auto;
+  max-width: 150px;
+  font-size: var(--text-subtitlu);
+  font-stretch: var(--ingust);
+  font-weight: 600;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.jucatori {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 10px 14px;
+  max-width: 330px;
+  margin: 0 auto;
+  padding: 14px 4px;
+}
+
+.jucator {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.jucator:focus-visible {
+  outline-color: var(--linie);
+}
+
+.jucator[aria-pressed='true'] svg {
+  stroke: var(--cerneala);
+  stroke-width: 5;
+}
+
+.scor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 148px;
+  height: 148px;
+  border: 2px solid var(--linie);
+  border-radius: 50%;
+  background: var(--gazon);
+  font-size: var(--text-scor);
+  font-stretch: 60%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.scor small {
+  font-size: 0.5em;
+}
+
+@media (min-width: 900px) {
+  .teren {
+    grid-template: minmax(480px, auto) / 1fr 1fr;
+    margin: 0;
+  }
+
+  .jumatate {
+    flex-direction: column;
+  }
+
+  .A {
+    padding: 0 130px 0 0;
+    border-width: 2px 1px 2px 2px;
+  }
+
+  .B {
+    padding: 0 0 0 130px;
+    border-width: 2px 2px 2px 1px;
+  }
+
+  .jumatate::before {
+    top: 50%;
+    width: 190px;
+    height: 270px;
+    transform: translateY(-50%);
+  }
+
+  .A::before {
+    left: -104px;
+  }
+
+  .B::before {
+    right: -104px;
+    left: auto;
+  }
+
+  .echipa {
+    height: auto;
+    max-width: none;
+    margin: 0;
+    padding: 14px 20px 0;
+    font-size: 24px;
+  }
+
+  .A .echipa {
+    justify-content: start;
+  }
+
+  .B .echipa {
+    justify-content: end;
+  }
+
+  .jucatori {
+    width: 100%;
+    max-width: none;
+    padding: 0 10px 40px 96px;
+  }
+
+  .B .jucatori {
+    padding: 0 96px 40px 10px;
+  }
+
+  .scor {
+    width: 230px;
+    height: 230px;
+  }
+}
