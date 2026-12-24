@@ -1,0 +1,97 @@
+.cel-mai-bun {
+  margin: 16px -8px 0;
+  padding: 24px 20px;
+  background: var(--gazon);
+  color: var(--linie);
+}
+
+.cel-mai-bun h2 {
+  margin: 0 0 16px;
+  font-size: var(--text-titlu);
+  line-height: 1.1;
+}
+
+.jucatori {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+}
+
+.jucator {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.jucator p {
+  margin: 0;
+}
+
+.clasament {
+  width: 100%;
+  max-width: var(--lista);
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.clasament th {
+  padding: 6px 0;
+  font-size: var(--text-secundar);
+  font-weight: 400;
+  text-align: left;
+}
+
+.clasament td {
+  height: 48px;
+  border-top: 1px solid var(--ceata);
+}
+
+.clasament td:first-child {
+  position: relative;
+  padding: 4px 0 4px 22px;
+  overflow-wrap: anywhere;
+}
+
+/* Pătratul cu culoarea echipei; numele echipei este scris dedesubt. */
+.clasament td:first-child::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--cerneala);
+}
+
+.A td:first-child::before {
+  background: var(--echipa-a);
+}
+
+.B td:first-child::before {
+  background: var(--echipa-b);
+}
+
+.clasament small {
+  display: block;
+  font-size: var(--text-secundar);
+}
+
+.clasament th:not(:first-child),
+.clasament td:not(:first-child) {
+  padding-left: 12px;
+  text-align: right;
+}
+
+.medie {
+  font-size: 24px;
+  font-stretch: var(--ingust);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .cel-mai-bun {
+    margin-inline: 0;
+    padding: 32px 40px;
+  }
+}
