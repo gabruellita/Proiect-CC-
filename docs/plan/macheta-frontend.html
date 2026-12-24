@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machetă: meciuri de sintetic</title>
+<!-- Machetă de probă. Nu face parte din aplicație. Fontul vine de pe internet doar aici. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/saira/wdth.css">
+<style>
+:root{--gazon:#1E6B47;--linie:#FFFFFF;--cerneala:#17231D;--ceata:#E8EEEA;--echipa-a:#FF8A3D;--echipa-b:#BFD4FF;--eroare:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--linie);color:var(--cerneala);font:400 16px/1.5 'Saira Variable',sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cerneala);outline-offset:3px}
+.pagina{max-width:1080px;margin:0 auto;padding:0 16px 32px}
+nav{display:flex;gap:24px}
+nav a{padding:10px 0;color:var(--gazon);font-weight:600}
+h1{margin:12px 0 0;font-size:32px;line-height:1.15;font-weight:600;font-stretch:75%}
+h2{margin:28px 0 4px;font-size:20px;font-weight:600;font-stretch:75%}
+.secundar{margin:2px 0 16px;font-size:14px}
+.buton{min-height:44px;padding:8px 18px;border:2px solid var(--gazon);border-radius:6px;background:var(--gazon);color:var(--linie);font-weight:600;cursor:pointer}
+.buton.simplu{background:none;color:var(--gazon)}
+.actiuni{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* Terenul */
+.teren{position:relative;display:grid;grid-template-rows:1fr 1fr;background:var(--gazon);padding:10px;margin:0 -8px}
+.jumatate{position:relative;display:flex;flex-direction:column;border:2px solid var(--linie);overflow:hidden}
+.jumatate.a{border-bottom-width:1px;padding-bottom:88px}
+.jumatate.b{border-top-width:1px;padding-top:88px;flex-direction:column-reverse}
+.semicerc{position:absolute;left:50%;width:210px;height:140px;border:2px solid var(--linie);border-radius:50%;transform:translateX(-50%)}
+.a .semicerc{top:-84px}.b .semicerc{bottom:-84px}
+.echipa{position:relative;margin:0;height:54px;display:grid;place-items:center;color:var(--linie);font-size:20px;font-weight:600;font-stretch:75%}
+.jucatori{position:relative;flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px 14px;padding:14px 4px;max-width:330px;margin:0 auto}
+.maieu{position:relative;width:92px;height:84px;padding:30px 13px 8px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-weight:600;font-stretch:70%;line-height:1.05;text-align:center}
+.maieu svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.maieu path{stroke:var(--linie);stroke-width:3;stroke-linejoin:round}
+.a .maieu path,.maieu.a path{fill:var(--echipa-a)}.b .maieu path,.maieu.b path{fill:var(--echipa-b)}
+.maieu span{position:relative;max-width:100%;overflow-wrap:anywhere}
+.maieu .mingi{display:flex;gap:3px;height:9px}
+.mingi i{width:9px;height:9px;border-radius:50%;background:var(--cerneala)}
+.maieu[aria-pressed=true] path{stroke:var(--cerneala);stroke-width:5}
+.teren button:focus-visible{outline-color:var(--linie)}
+.scor{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:148px;height:148px;border:2px solid var(--linie);border-radius:50%;background:var(--gazon);color:var(--linie);display:flex;align-items:center;justify-content:center;gap:8px;font-size:72px;line-height:1;font-weight:700;font-stretch:60%;font-variant-numeric:tabular-nums}
+.scor small{font-size:.5em}
+.nou{animation:nou .2s ease-out}
+@keyframes nou{from{transform:translateY(-35%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.nou{animation:none}}
+
+.gol{position:sticky;bottom:0;z-index:1;border-top:2px solid var(--cerneala);background:var(--ceata);padding:16px;margin:0 -8px}
+.gol p{margin:0 0 10px;font-size:20px;font-weight:600}
+.gol label{display:block}
+.gol input{display:block;width:120px;min-height:44px;margin:4px 0 14px;padding:6px 10px;border:2px solid var(--cerneala);border-radius:6px;background:var(--linie)}
+.goluri,table{max-width:640px}
+.goluri{list-style:none;margin:0;padding:0}
+.goluri li{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--ceata)}
+.goluri b{width:40px;font-variant-numeric:tabular-nums}
+.goluri span{flex:1}
+.goluri button{min-height:44px;border:0;background:none;color:var(--gazon);text-decoration:underline;cursor:pointer}
+
+/* Rezultate */
+.motm{display:flex;align-items:center;gap:22px;background:var(--gazon);color:var(--linie);padding:24px 20px;margin:16px -8px 0;position:relative;overflow:hidden}
+.motm .maieu{width:148px;height:136px;flex:none;color:var(--cerneala);font-size:24px;padding-top:46px;cursor:default}
+.motm h2{margin:0;font-size:32px;line-height:1.05}
+.motm p{margin:8px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-variant-numeric:tabular-nums}
+th{font-size:14px;font-weight:400;text-align:left;padding:6px 0}
+td{height:48px;border-top:1px solid var(--ceata)}
+th:not(:first-child),td:not(:first-child){text-align:right;padding-left:12px}
+td:first-child i{display:inline-block;width:12px;height:12px;margin-right:10px;border:1px solid var(--cerneala)}
+td small{display:block;font-size:14px;padding-left:22px}
+.medie{font-size:24px;font-weight:700;font-stretch:75%}
+.subsol{margin-top:32px;font-size:14px}
+
+/* Bara de probă, în afara designului */
+.proba{border-top:3px dashed var(--cerneala);padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.proba a{color:var(--cerneala)}
+[hidden]{display:none!important}
+
+@media (min-width:900px){
+  .teren,.gol,.motm{margin-inline:0}
+  .teren{grid-template:480px/1fr 1fr}
+  .jumatate.a{border-width:2px 1px 2px 2px;padding:0 130px 0 0}
+  .jumatate.b{border-width:2px 2px 2px 1px;padding:0 0 0 130px;flex-direction:column}
+  .semicerc{width:190px;height:270px;top:50%!important;transform:translateY(-50%)}
+  .a .semicerc{left:-104px}.b .semicerc{left:auto;right:-104px}
+  .echipa{height:auto;padding:14px 20px 0;justify-content:start;font-size:24px}
+  .b .echipa{justify-content:end}
+  .jucatori{max-width:none;width:100%;padding:0 10px 40px 96px}
+  .b .jucatori{padding:0 96px 40px 10px}
+  .scor{width:230px;height:230px;font-size:112px}
+  .motm{padding:32px 40px}
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <nav aria-label="Meniu"><a href="?ecran=meci">Meciuri</a><a href="?ecran=meci">Jucători</a></nav>
+  <h1>Teren Tineretului</h1>
+  <p class="secundar" id="data">24 decembrie 2026, ora 20:00</p>
+
+  <main id="meci">
+    <div class="teren">
+      <section class="jumatate a" aria-label="Portocalii"><div class="semicerc"></div><p class="echipa">Portocalii</p><div class="jucatori" id="ja"></div></section>
+      <section class="jumatate b" aria-label="Albaștrii"><div class="semicerc"></div><p class="echipa">Albaștrii</p><div class="jucatori" id="jb"></div></section>
+      <div class="scor" id="scor"></div>
+    </div>
+    <form class="gol" id="gol" hidden>
+      <p id="marcator"></p>
+      <label>Minutul (opțional)<input id="minut" type="number" min="1" max="120" inputmode="numeric"></label>
+      <button class="buton">Adaugă golul</button>
+      <button class="buton simplu" type="button" id="renunta">Renunță</button>
+    </form>
+    <h2>Goluri</h2>
+    <ul class="goluri" id="goluri"></ul>
+    <div class="actiuni"><a class="buton" href="?ecran=rezultate" style="text-decoration:none">Încheie meciul</a><button class="buton simplu">Modifică echipele</button></div>
+  </main>
+
+  <main id="rezultate" hidden>
+    <p style="margin:0">Portocalii 2, Albaștrii 1. Meci încheiat.</p>
+    <div class="motm">
+      <div class="maieu a"><svg viewBox="0 0 92 84" preserveAspectRatio="none" aria-hidden="true"><path/></svg><span>Mihai</span></div>
+      <div><h2>Man of the Match</h2><p>Media 9,3 și 2 goluri</p></div>
+    </div>
+    <table>
+      <thead><tr><th>Jucător</th><th>Goluri</th><th>Medie</th></tr></thead>
+      <tbody id="clasament"></tbody>
+    </table>
+  </main>
+  <p class="subsol">Versiunea 1.0.0</p>
+</div>
+<div class="proba"><strong>Doar pentru probă:</strong><a href="?n=2">2 la 2</a><a href="?n=5">5 la 5</a><a href="?n=7">7 la 7</a><a href="?ecran=rezultate">Rezultate</a></div>
+<script>
+const q=new URLSearchParams(location.search),n=+(q.get('n')||5),$=id=>document.getElementById(id);
+const MAIEU='M22 2 C24 16 34 24 46 24 C58 24 68 16 70 2 L82 5 C80 18 82 27 90 34 L88 82 L4 82 L2 34 C10 27 12 18 10 5 Z';
+const echipe={a:['Mihai','Andrei','Vlad','Radu','Ștefan','Constantin-Alexandru','Bogdan'].slice(0,n),b:['Ion','Paul','Dan','Alex','Țiriac','Cristi','George'].slice(0,n)};
+let goluri=[{m:12,j:'Mihai',e:'a'},{m:27,j:'Ion',e:'b'},{m:41,j:'Mihai',e:'a'}],ales=null;
+document.querySelectorAll('path').forEach(p=>p.setAttribute('d',MAIEU));
+function deseneaza(nou){
+  for(const e of ['a','b']){
+    $('j'+e).innerHTML=echipe[e].map(j=>{const g=goluri.filter(x=>x.j===j).length;
+      return `<button class="maieu" aria-pressed="${ales?.j===j}" aria-label="${j}, ${g} goluri" data-e="${e}" data-j="${j}"><svg viewBox="0 0 92 84" preserveAspectRatio="none" aria-hidden="true"><path d="${MAIEU}"/></svg><span>${j}</span><span class="mingi">${'<i></i>'.repeat(g)}</span></button>`}).join('');
+  }
+  const s=e=>`<span class="${nou===e?'nou':''}">${goluri.filter(x=>x.e===e).length}</span>`;
+  $('scor').innerHTML=s('a')+'<small>-</small>'+s('b');
+  $('goluri').innerHTML=goluri.map((g,i)=>`<li><b>${g.m?g.m+"'":''}</b><span>${g.j}</span><button data-i="${i}" aria-label="Șterge golul lui ${g.j}">Șterge</button></li>`).join('')||'<li>Niciun gol încă. Apasă pe jucătorul care a marcat.</li>';
+  $('gol').hidden=!ales; if(ales)$('marcator').textContent='Gol marcat de '+ales.j;
+}
+document.querySelector('.teren').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;ales={j:b.dataset.j,e:b.dataset.e};deseneaza();$('minut').value='';$('minut').focus({preventScroll:true})};
+$('renunta').onclick=()=>{ales=null;deseneaza()};
+$('gol').onsubmit=ev=>{ev.preventDefault();const g={...ales,m:+$('minut').value||null};goluri.push(g);ales=null;deseneaza(g.e)};
+$('goluri').onclick=ev=>{const b=ev.target.closest('button');if(b){goluri.splice(+b.dataset.i,1);deseneaza()}};
+$('clasament').innerHTML=[['Mihai','a',2,'9,3'],['Ion','b',1,'8,5'],['Constantin-Alexandru','a',0,'7,8'],['Paul','b',0,'7,0'],['Dan','b',0,null]].map(([j,e,g,m])=>`<tr><td><i style="background:var(--echipa-${e})"></i>${j}<small>${e==='a'?'Portocalii':'Albaștrii'}</small></td><td>${g}</td><td>${m?`<span class="medie">${m}</span>`:'fără note'}</td></tr>`).join('');
+if(q.get('ecran')==='rezultate'){$('meci').hidden=true;$('rezultate').hidden=false}
+if(q.get('ales'))ales={j:'Andrei',e:'a'};
+deseneaza();
+</script>
+</body>
+</html>
