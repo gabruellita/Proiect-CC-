@@ -1,0 +1,35 @@
+/* Lipit jos, ca să rămână vizibil sub un teren de 7 la 7 pe telefon. */
+.formular {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 0 -8px;
+  padding: 16px;
+  border-top: 2px solid var(--cerneala);
+  background: var(--ceata);
+}
+
+.formular:focus {
+  outline: none;
+}
+
+.titlu {
+  margin: 0 0 10px;
+  font-size: var(--text-subtitlu);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.formular input {
+  width: 120px;
+}
+
+.formular :global(.actiuni) {
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .formular {
+    margin: 0;
+  }
+}

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Match, Player, Team, TeamSide } from '../api/types'
 import { formatGoals } from '../lib/text'
 import { Bib } from './Bib'
@@ -46,10 +47,20 @@ export function Pitch({ match, selectedId, onSelect }: Props) {
         <span className="ascuns" aria-live="polite">
           {`${teamA.name} ${teamA.score}, ${teamB.name} ${teamB.score}`}
         </span>
-        <span aria-hidden="true">{teamA.score}</span>
+        <Digit value={teamA.score} />
         <small aria-hidden="true">-</small>
-        <span aria-hidden="true">{teamB.score}</span>
+        <Digit value={teamB.score} />
       </div>
     </div>
+  )
+}
+
+/** Cifra scorului; se animă doar când se schimbă, nu și la deschiderea paginii. */
+function Digit({ value }: { value: number }) {
+  const [initial] = useState(value)
+  return (
+    <span key={value} className={value === initial ? undefined : styles.nou} aria-hidden="true">
+      {value}
+    </span>
   )
 }

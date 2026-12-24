@@ -116,6 +116,23 @@
   font-size: 0.5em;
 }
 
+.nou {
+  animation: nou 200ms ease-out;
+}
+
+@keyframes nou {
+  from {
+    opacity: 0;
+    transform: translateY(-35%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nou {
+    animation: none;
+  }
+}
+
 @media (min-width: 900px) {
   .teren {
     grid-template: minmax(480px, auto) / 1fr 1fr;

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ApiError } from './client'
 import { api } from './endpoints'
-import type { Lineups, Match, NewMatch } from './types'
+import type { Lineups, Match, NewGoal, NewMatch } from './types'
 
 export const MATCH_POLL_MS = 5000
 
@@ -84,4 +84,16 @@ function useMatchMutation<Input>(id: number, send: (input: Input) => Promise<Mat
 
 export function useSaveLineups(id: number) {
   return useMatchMutation(id, (lineups: Lineups) => api.saveLineups(id, lineups))
+}
+
+export function useAddGoal(id: number) {
+  return useMatchMutation(id, (goal: NewGoal) => api.addGoal(id, goal))
+}
+
+export function useDeleteGoal(id: number) {
+  return useMatchMutation(id, (goalId: number) => api.deleteGoal(id, goalId))
+}
+
+export function useFinishMatch(id: number) {
+  return useMatchMutation(id, () => api.finishMatch(id))
 }

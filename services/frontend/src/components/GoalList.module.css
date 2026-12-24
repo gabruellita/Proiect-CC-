@@ -1,0 +1,40 @@
+.lista {
+  max-width: var(--lista);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--ceata);
+}
+
+.minut {
+  width: 40px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.nume {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.sterge {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--gazon);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sterge:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
