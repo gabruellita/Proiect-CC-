@@ -1,0 +1,133 @@
+@import '@fontsource-variable/saira/wdth.css';
+
+:root {
+  --gazon: #1e6b47;
+  --linie: #ffffff;
+  --cerneala: #17231d;
+  --ceata: #e8eeea;
+  --echipa-a: #ff8a3d;
+  --echipa-b: #bfd4ff;
+  --eroare: #b3261e;
+
+  --font: 'Saira Variable', sans-serif;
+  --ingust: 75%;
+  --text-secundar: 14px;
+  --text: 16px;
+  --text-subtitlu: 20px;
+  --text-titlu: 32px;
+  --text-scor: 72px;
+
+  --lista: 640px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --text-scor: 112px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--linie);
+  color: var(--cerneala);
+  font: 400 var(--text) / 1.5 var(--font);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cerneala);
+  outline-offset: 3px;
+}
+
+h1 {
+  margin: 12px 0 0;
+  font-size: var(--text-titlu);
+  font-stretch: var(--ingust);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 28px 0 4px;
+  font-size: var(--text-subtitlu);
+  font-stretch: var(--ingust);
+  font-weight: 600;
+}
+
+a {
+  color: var(--gazon);
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 14px;
+  padding: 6px 10px;
+  border: 2px solid var(--cerneala);
+  border-radius: 6px;
+  background: var(--linie);
+}
+
+.buton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--gazon);
+  border-radius: 6px;
+  background: var(--gazon);
+  color: var(--linie);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.buton-simplu {
+  background: none;
+  color: var(--gazon);
+}
+
+.buton:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.actiuni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.formular {
+  max-width: 440px;
+  margin-top: 16px;
+}
+
+.secundar {
+  margin: 2px 0 16px;
+  font-size: var(--text-secundar);
+}
+
+.ascuns {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
