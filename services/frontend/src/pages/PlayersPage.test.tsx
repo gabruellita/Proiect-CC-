@@ -1,5 +1,5 @@
 import { screen, waitFor } from '@testing-library/react'
-import { http, HttpResponse, passthrough } from 'msw/http'
+import { http, HttpResponse } from 'msw/http'
 import { seedPlayers } from '../mocks/db'
 import { server } from '../mocks/server'
 import { renderApp } from '../test/renderApp'
@@ -36,7 +36,6 @@ test('nu trimite nimic pentru rânduri goale', async () => {
   server.use(
     http.post('/api/players', () => {
       requests++
-      return passthrough()
     }),
   )
   const { user } = renderApp('/jucatori')
