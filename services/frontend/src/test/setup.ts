@@ -1,6 +1,10 @@
 import '@testing-library/jest-dom/vitest'
+import { resetDb } from '../mocks/db'
 import { server } from '../mocks/server'
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
-afterEach(() => server.resetHandlers())
+afterEach(() => {
+  server.resetHandlers()
+  resetDb()
+})
 afterAll(() => server.close())

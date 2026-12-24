@@ -6,6 +6,11 @@ import { App } from './App'
 import { createQueryClient } from './queryClient'
 import './theme.css'
 
+if (import.meta.env.VITE_USE_MOCKS === 'true') {
+  const { worker } = await import('./mocks/browser')
+  await worker.start({ onUnhandledFrame: 'bypass' })
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={createQueryClient()}>
