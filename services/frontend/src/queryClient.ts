@@ -1,8 +1,8 @@
 import { QueryClient } from '@tanstack/react-query'
+import { ApiError } from './api/client'
 
 function isTemporary(error: Error): boolean {
-  const status = 'status' in error ? Number(error.status) : 0
-  return status === 0 || status >= 500
+  return error instanceof ApiError && (error.status === 0 || error.status >= 500)
 }
 
 export function createQueryClient(): QueryClient {
