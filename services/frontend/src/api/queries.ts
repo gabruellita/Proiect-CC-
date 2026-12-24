@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ApiError } from './client'
 import { api } from './endpoints'
-import type { Lineups, Match, NewGoal, NewMatch } from './types'
+import type { Lineups, Match, NewGoal, NewMatch, Vote } from './types'
 
 export const MATCH_POLL_MS = 5000
 
@@ -96,4 +96,17 @@ export function useDeleteGoal(id: number) {
 
 export function useFinishMatch(id: number) {
   return useMatchMutation(id, () => api.finishMatch(id))
+}
+
+export function useResults(id: number) {
+  return useQuery({ queryKey: keys.results(id), queryFn: () => api.getResults(id) })
+}
+
+export function useSendRatings(id: number) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (vote: Vote) => api.sendRatings(id, vote),
+    // Și după eroare: cineva poate a votat între timp de pe alt telefon.
+    onSettled: () => client.invalidateQueries({ queryKey: keys.results(id) }),
+  })
 }

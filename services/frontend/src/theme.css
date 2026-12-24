@@ -114,6 +114,7 @@ textarea {
 }
 
 .formular {
+  display: block;
   max-width: 440px;
   margin-top: 16px;
 }
